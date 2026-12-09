@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="المكتب" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>المكتب</title>
+    <script type="module" crossorigin src="./assets/index-ByQn8DcC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CaPiEyj1.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Never a blank white screen: if the app fails to start, say why and offer a repair.
+      // The repair drops only the stored copy of the program (service worker + its cache); the office's data stays.
+      window.fixApp = async function () {
+        try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) {}
+        try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+        location.reload();
+      };
+      window.showFail = function (msg) {
+        var root = document.getElementById("root");
+        if (!root || (root.children.length && !msg.force)) return;
+        root.innerHTML = '<div style="padding:24px;text-align:center;font-family:system-ui"><p style="font-size:18px;font-weight:bold;color:#b91c1c">البرنامج ما اشتغل</p>' +
+          '<p style="margin:12px 0">اضغط «إصلاح». معلوماتك ما تنمسح.</p>' +
+          '<button onclick="fixApp()" style="background:#0f766e;color:#fff;border:0;border-radius:12px;padding:14px 32px;font-size:18px">إصلاح</button>' +
+          '<p dir="ltr" style="margin-top:24px;font-size:12px;color:#64748b;word-break:break-all"></p></div>';
+        root.querySelector("p[dir]").textContent = String(msg.text || msg) + " · " + navigator.userAgent;
+      };
+      addEventListener("error", function (e) { showFail((e.message || "error") + " " + (e.filename || "") + ":" + (e.lineno || "")); });
+      addEventListener("unhandledrejection", function (e) { showFail("promise: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); });
+      setTimeout(function () { showFail("timeout: nothing drawn after 15s"); }, 15000);
+    </script>
+  </body>
+</html>
